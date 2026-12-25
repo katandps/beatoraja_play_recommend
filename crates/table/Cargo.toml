@@ -15,21 +15,21 @@ rand = { version = "0.10.3" }
 
 # JSONのパース
 serde = { version = "1.0.228", features = ["derive"] }
-serde_json = "1.0.140"
-toml = { version = "0.8.20" }
+serde_json = "1.0.157"
+toml = { version = "1.2.3+spec-1.1.0" }
 envy = "0.4.2"
 
 #urlパーサ
-url = "2.5.4"
+url = "2.5.9"
 
-dirs = "6.0.0"
+dirs = "7.0.0"
 
 #エラー処理
 anyhow.workspace = true
 thiserror.workspace = true
 
 #HTMLパーサ
-scraper = "0.23.1"
+scraper = "0.29.0"
 
 # HTTPリクエスト/非同期処理
 reqwest.workspace = true

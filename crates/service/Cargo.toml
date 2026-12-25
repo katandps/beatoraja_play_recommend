@@ -18,6 +18,6 @@ schema = { path = "../schema" }
 log = "0.4.26"
 anyhow.workspace = true
 futures = "0.3.31"
-rand = "0.9.0"
+rand = "0.10.5"
 tempfile = "3.18.0"
 chrono = "0.4.40"

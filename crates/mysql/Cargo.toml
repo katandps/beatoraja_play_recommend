@@ -20,7 +20,7 @@ thiserror.workspace = true
 chrono = "0.4.40"
 envy = "0.4.2"
 
-itertools = "0.14.0"
+itertools = "0.16.0"
 
 model = { path = "../model" }
 repository = { path = "../repository" }
