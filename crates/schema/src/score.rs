@@ -9,16 +9,22 @@ pub struct ScoreUploadInfo {
     user_name: UserName,
     stats: PlayerStatDiff,
     score: DetailScore,
+    songs: Vec<crate::song::SongResponse>,
 }
 
 impl ScoreUploadInfo {
-    pub fn new(upload: model::ScoreUploadInfo, scores: model::DetailScore) -> Self {
+    pub fn new(
+        upload: model::ScoreUploadInfo,
+        scores: model::DetailScore,
+        unregistered_songs: Vec<crate::song::SongResponse>,
+    ) -> Self {
         Self {
             upload_id: upload.upload_id.get(),
             user_id: upload.user_id.get(),
             user_name: upload.user_name.to_string(),
             stats: PlayerStatDiff::new(upload.stat),
             score: DetailScore::new(scores),
+            songs: unregistered_songs,
         }
     }
 }

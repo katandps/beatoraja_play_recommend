@@ -52,25 +52,19 @@ impl DetailScore {
         )
     }
 
-    pub fn new_by_upload_id(
-        tables: &Tables,
-        songs: &Songs,
-        mut scores: Scores,
-        upload_id: &UploadId,
-    ) -> Self {
+    pub fn new_by_upload_id(songs: &Songs, scores: Scores, upload_id: &UploadId) -> Self {
         Self(
-            tables
-                .get_charts()
-                .filter_map(|chart| {
-                    let score_id = songs
-                        .song(chart)
-                        .map(|song| song.song_id())
-                        .unwrap_or_default();
-                    scores.remove(&score_id).and_then(|score| {
-                        score
-                            .make_detail_by_upload_id(upload_id)
-                            .map(|detail| (chart.md5().clone(), detail))
-                    })
+            scores
+                .0
+                .into_iter()
+                .filter_map(|(score_id, score)| {
+                    if score_id.mode() != PlayMode::default() {
+                        return None;
+                    }
+                    let md5 = songs.get_md5(&score_id.sha256())?;
+                    score
+                        .make_detail_by_upload_id(upload_id)
+                        .map(|detail| (md5.clone(), detail))
                 })
                 .collect(),
         )
@@ -107,6 +101,38 @@ pub struct DetailQuery {
 mod test {
     use super::*;
     use chrono::DateTime;
+    use std::str::FromStr;
+
+    #[test]
+    fn new_by_upload_id_includes_songs_outside_tables() {
+        let md5 = HashMd5::from_str("md5").unwrap();
+        let sha256 = HashSha256::from_str("sha256").unwrap();
+        let upload_id = UploadId(7);
+        let mut songs = SongsBuilder::default();
+        songs.push(
+            md5.clone(),
+            sha256.clone(),
+            Title::new("title".to_string()),
+            Artist::new("artist".to_string()),
+            1,
+            IncludeFeatures::from(0),
+        );
+        let scores = Scores::create_by_map(HashMap::from([(
+            ScoreId::new(sha256, PlayMode::default()),
+            Score::default().with_log(SnapShots::create_by_snaps(vec![SnapShot::from_data(
+                1,
+                2,
+                3,
+                4,
+                5,
+                upload_id.0,
+            )])),
+        )]));
+
+        let details = DetailScore::new_by_upload_id(&songs.build(), scores, &upload_id);
+
+        assert!(details.0.contains_key(&md5));
+    }
 
     #[test]
     fn detail_query() {
