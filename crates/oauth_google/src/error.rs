@@ -9,6 +9,8 @@ pub enum Error {
     SerdeJsonError(serde_json::Error),
     #[error("GoogleResponseIsInvalid: {0}")]
     GoogleResponseIsInvalid(String),
+    #[error("Google token request failed (HTTP {status}, error: {error})")]
+    GoogleTokenRequestFailed { status: u16, error: String },
     #[error("ReqwestError: {0:?}")]
     ReqwestError(reqwest::Error),
 }

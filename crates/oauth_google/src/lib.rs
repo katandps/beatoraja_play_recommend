@@ -46,10 +46,36 @@ async fn token_request(body: HashMap<&str, String>) -> Result<Map<String, Value>
         .send()
         .await
         .map_err(Error::ReqwestError)?;
+    let status = res.status();
     let body = res.text().await.map_err(Error::ReqwestError)?;
 
-    let json: Value = serde_json::from_str(&body).map_err(Error::SerdeJsonError)?;
-    Ok(json.as_object().unwrap().clone())
+    parse_token_response(status, &body)
+}
+
+fn parse_token_response(
+    status: reqwest::StatusCode,
+    body: &str,
+) -> Result<Map<String, Value>, Error> {
+    if !status.is_success() {
+        let error = serde_json::from_str::<Value>(body)
+            .ok()
+            .and_then(|json| json.get("error")?.as_str().map(str::to_owned))
+            .filter(|error| {
+                !error.is_empty()
+                    && error.len() <= 64
+                    && error.bytes().all(|c| c.is_ascii_lowercase() || c == b'_')
+            })
+            .unwrap_or_else(|| "unknown_error".to_string());
+        return Err(Error::GoogleTokenRequestFailed {
+            status: status.as_u16(),
+            error,
+        });
+    }
+
+    let json: Value = serde_json::from_str(body).map_err(Error::SerdeJsonError)?;
+    json.as_object()
+        .cloned()
+        .ok_or_else(|| Error::GoogleResponseIsInvalid("token response is not an object".into()))
 }
 
 fn get_payload(obj: &Map<String, Value>) -> Result<Map<String, Value>, Error> {
@@ -103,5 +129,44 @@ impl AuthorizationQuery {
         let obj = token_request(body).await?;
         let payload = get_payload(&obj)?;
         make_google_profile(&payload)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn token_response_reports_google_error_without_description() {
+        let error = parse_token_response(
+            reqwest::StatusCode::BAD_REQUEST,
+            r#"{"error":"invalid_grant","error_description":"sensitive details"}"#,
+        )
+        .unwrap_err()
+        .to_string();
+        assert_eq!(
+            error,
+            "Google token request failed (HTTP 400, error: invalid_grant)"
+        );
+    }
+
+    #[test]
+    fn token_response_does_not_log_untrusted_error_content() {
+        let error = parse_token_response(
+            reqwest::StatusCode::BAD_GATEWAY,
+            r#"{"error":"sensitive details"}"#,
+        )
+        .unwrap_err()
+        .to_string();
+        assert_eq!(
+            error,
+            "Google token request failed (HTTP 502, error: unknown_error)"
+        );
+    }
+
+    #[test]
+    fn successful_token_response_must_be_an_object() {
+        assert!(parse_token_response(reqwest::StatusCode::OK, r#"{"id_token":"token"}"#).is_ok());
+        assert!(parse_token_response(reqwest::StatusCode::OK, "[]").is_err());
     }
 }
