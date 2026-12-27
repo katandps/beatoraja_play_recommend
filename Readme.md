@@ -9,8 +9,18 @@ libmysqlclient が必要
 - MacOS
 
 ```sh
-brew install mysql
+brew install mysql llvm
 ```
+
+Homebrew の LLVM が自動検出されない場合は、`LIBCLANG_PATH="$(brew --prefix llvm)/lib"` を設定してください。
+
+- Ubuntu / Debian
+
+```sh
+sudo apt install default-libmysqlclient-dev libclang-dev
+```
+
+`libclang` は libmysqlclient のバインディング生成に使われます。
 
 ## 開発中
 

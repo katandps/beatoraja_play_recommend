@@ -1,5 +1,9 @@
 FROM rust:1.90.0
 
+RUN apt-get update \
+  && apt-get install -y --no-install-recommends default-libmysqlclient-dev libclang-dev pkg-config \
+  && rm -rf /var/lib/apt/lists/*
+
 RUN cargo install diesel_cli --no-default-features --features mysql
 
 RUN rustup component add clippy

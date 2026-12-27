@@ -8,6 +8,7 @@ edition = "2021"
 
 [dependencies]
 diesel = { version = "2.3.14", features = ["mysql", "chrono", "r2d2"] }
+mysqlclient-sys = { version = "0.4.2", features = ["buildtime_bindgen"] }
 r2d2 = "0.8.10"
 serde = { version = "1.0.228", features = ["derive"] }
 log = "0.4.26"
