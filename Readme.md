@@ -22,6 +22,9 @@ sudo apt install default-libmysqlclient-dev libclang-dev
 
 `libclang` は libmysqlclient のバインディング生成に使われます。
 
+デプロイ用 Docker イメージは `Cargo.lock` に記録された依存関係でビルドされます。
+依存関係を更新するときは `Cargo.lock` も更新してください。
+
 ## 開発中
 
 ## 起動

@@ -4,9 +4,9 @@ RUN apt-get update \
   && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY Cargo.toml Cargo.toml
+COPY Cargo.toml Cargo.lock ./
 COPY crates crates
-RUN cargo build --release
+RUN cargo build --release --locked
 
 FROM debian:stable-slim AS deploy
 RUN apt update -y \
