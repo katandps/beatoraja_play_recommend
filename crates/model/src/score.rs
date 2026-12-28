@@ -34,7 +34,7 @@ pub use {
 
 use crate::*;
 
-#[derive(Clone, Debug, Default, Serialize)]
+#[derive(Clone, Debug, Default)]
 pub struct Score {
     pub clear: ClearType,
     pub updated_at: UpdatedAt,
@@ -107,7 +107,7 @@ impl Score {
     }
 }
 
-#[derive(Deserialize, Serialize, Debug, Clone, Default)]
+#[derive(Deserialize, Debug, Clone, Default)]
 pub struct ScoreDetail {
     max_combo: MaxCombo,
     score: Option<ScoreSnap>,
@@ -148,7 +148,7 @@ impl ScoreDetail {
     }
 }
 
-#[derive(Deserialize, Serialize, Clone, Debug, Default)]
+#[derive(Deserialize, Clone, Debug, Default)]
 pub struct ScoreSnap {
     pub current: ExScore,
     pub updated_at: UpdatedAt,
@@ -183,7 +183,7 @@ impl SnapCmp for ScoreSnap {
     }
 }
 
-#[derive(Deserialize, Serialize, Clone, Debug, Default)]
+#[derive(Deserialize, Clone, Debug, Default)]
 pub struct MinBPSnap {
     pub current: MinBP,
     pub updated_at: UpdatedAt,
@@ -218,7 +218,7 @@ impl SnapCmp for MinBPSnap {
     }
 }
 
-#[derive(Deserialize, Serialize, Clone, Debug, Default)]
+#[derive(Deserialize, Clone, Debug, Default)]
 pub struct ClearTypeSnap {
     pub current: i32,
     pub updated_at: UpdatedAt,

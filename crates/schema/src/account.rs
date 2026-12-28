@@ -24,3 +24,18 @@ impl AccountResponse {
         }
     }
 }
+
+#[derive(Serialize, JsonSchema)]
+pub struct VisibleAccountResponse {
+    id: i32,
+    name: String,
+}
+
+impl From<model::VisibleAccount> for VisibleAccountResponse {
+    fn from(account: model::VisibleAccount) -> Self {
+        Self {
+            id: account.id.get(),
+            name: account.name.to_string(),
+        }
+    }
+}

@@ -1,8 +1,8 @@
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 use std::cmp::Ordering;
 use std::fmt;
 
-#[derive(Deserialize, Serialize, Clone, Copy, Debug, Hash, Eq, PartialEq, Default)]
+#[derive(Deserialize, Clone, Copy, Debug, Hash, Eq, PartialEq, Default)]
 pub enum ClearType {
     #[default]
     NoPlay,

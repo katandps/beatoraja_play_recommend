@@ -5,7 +5,7 @@ use std::fmt;
 use std::ops::Sub;
 use std::str::FromStr;
 
-#[derive(Clone, Ord, PartialOrd, Eq, PartialEq, Debug, Serialize, Deserialize, Hash)]
+#[derive(Clone, Ord, PartialOrd, Eq, PartialEq, Debug, Deserialize, Hash)]
 pub struct UpdatedAt(DateTime<Utc>);
 
 impl Default for UpdatedAt {
@@ -40,6 +40,10 @@ impl UpdatedAt {
 
     pub fn to_rfc3339(&self) -> String {
         self.0.to_rfc3339()
+    }
+
+    pub fn datetime(&self) -> DateTime<Utc> {
+        self.0
     }
 
     pub fn is_contained(&self, range: &SnapPeriod) -> bool {

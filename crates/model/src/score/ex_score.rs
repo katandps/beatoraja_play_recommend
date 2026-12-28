@@ -2,7 +2,7 @@ use crate::*;
 use parse_display::Display;
 use std::cmp::Ordering;
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq, Serialize, Deserialize, Default, Display)]
+#[derive(Clone, Copy, Debug, Eq, PartialEq, Deserialize, Default, Display)]
 pub struct ExScore(i32);
 
 impl ExScore {

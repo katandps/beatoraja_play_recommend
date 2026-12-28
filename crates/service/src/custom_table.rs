@@ -1,20 +1,21 @@
 use crate::Response;
 use anyhow::Result;
-use model::{Chart, CustomTableHeader, TableId, UserId};
+use model::{CustomTableHeader, TableId, UserId};
 use repository::{AccountByUserId, GetTables, ScoresByAccount, SongDataForTables};
+use schema::table::{ChartResponse, CustomTableHeaderResponse};
 
 pub async fn header<T: GetTables>(
     _user_id: i32,
     table_id: TableId,
     tables: T,
-) -> Result<Response<CustomTableHeader>> {
+) -> Result<Response<CustomTableHeaderResponse>> {
     let tables = tables.get().await;
     let table = tables.get_by_id(table_id).unwrap();
     let header: CustomTableHeader =
         CustomTableHeader::from(table).set_name(format!("おすすめ譜面表: {}", table.title()));
     Ok(Response::Ok {
         tag: None,
-        body: header,
+        body: header.into(),
     })
 }
 
@@ -23,7 +24,7 @@ pub async fn body<C: AccountByUserId + ScoresByAccount + SongDataForTables, T: G
     table_id: TableId,
     tables: T,
     mut repos: C,
-) -> Result<Response<Vec<Chart>>> {
+) -> Result<Response<Vec<ChartResponse>>> {
     let tables = tables.get().await;
     let songs = repos.song_data(&tables.tables).await?;
 
@@ -33,7 +34,7 @@ pub async fn body<C: AccountByUserId + ScoresByAccount + SongDataForTables, T: G
     let charts = table
         .filter_score(&score, &songs)
         .into_iter()
-        .cloned()
+        .map(ChartResponse::from)
         .collect::<Vec<_>>();
     Ok(Response::Ok {
         tag: None,

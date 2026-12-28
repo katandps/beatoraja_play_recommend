@@ -22,14 +22,14 @@ impl Scores {
     }
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone)]
 pub struct DetailResponse {
-    user_id: UserId,
-    user_name: String,
-    score: DetailScore,
+    pub user_id: UserId,
+    pub user_name: String,
+    pub score: DetailScore,
 }
 
-#[derive(Debug, Clone, Serialize)]
+#[derive(Debug, Clone)]
 pub struct DetailScore(pub HashMap<HashMd5, ScoreDetail>);
 
 impl DetailScore {

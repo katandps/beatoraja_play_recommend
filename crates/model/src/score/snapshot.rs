@@ -1,7 +1,7 @@
 use crate::*;
 use std::cmp::Ordering;
 
-#[derive(Clone, Debug, Deserialize, Serialize, Default)]
+#[derive(Clone, Debug, Deserialize, Default)]
 pub struct SnapShot {
     pub clear_type: ClearType,
     pub score: ExScore,

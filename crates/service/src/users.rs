@@ -1,8 +1,8 @@
 use crate::Response;
 use anyhow::Result;
-use model::{ChangeNameQuery, ChangeVisibilityQuery, VisibleAccount};
+use model::{ChangeNameQuery, ChangeVisibilityQuery};
 use repository::{AccountByUserId, ChangeAccountVisibility, PublishedUsers, RenameAccount};
-use schema::account::AccountResponse;
+use schema::account::{AccountResponse, VisibleAccountResponse};
 use session::Claims;
 
 pub async fn my<R: AccountByUserId>(
@@ -43,9 +43,16 @@ pub async fn change_visibility<C: ChangeAccountVisibility + AccountByUserId>(
     })
 }
 
-pub async fn list<C: PublishedUsers>(mut repos: C) -> Result<Response<Vec<VisibleAccount>>> {
+pub async fn list<C: PublishedUsers>(
+    mut repos: C,
+) -> Result<Response<Vec<VisibleAccountResponse>>> {
     Ok(Response::Ok {
         tag: None,
-        body: repos.fetch_users().await?,
+        body: repos
+            .fetch_users()
+            .await?
+            .into_iter()
+            .map(VisibleAccountResponse::from)
+            .collect(),
     })
 }

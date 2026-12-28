@@ -1,9 +1,7 @@
 use parse_display::Display;
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 
-#[derive(
-    Clone, Debug, Deserialize, Serialize, Default, Eq, PartialEq, Ord, PartialOrd, Display,
-)]
+#[derive(Clone, Debug, Deserialize, Default, Eq, PartialEq, Ord, PartialOrd, Display)]
 pub struct PlayCount(pub i32);
 
 impl PlayCount {

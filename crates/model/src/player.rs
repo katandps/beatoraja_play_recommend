@@ -1,8 +1,7 @@
 use crate::{Judge, PlayCount, UpdatedAt, UserId, UserName};
-use serde::Serialize;
 use std::cmp::Ordering;
 
-#[derive(Debug, Serialize)]
+#[derive(Debug)]
 pub struct PlayerStats {
     pub log: Vec<PlayerStat>,
 }
@@ -36,7 +35,7 @@ impl PlayerStats {
     }
 }
 
-#[derive(Debug, Clone, Default, Serialize)]
+#[derive(Debug, Clone, Default)]
 pub struct PlayerStat {
     pub play_count: PlayCount,
     pub clear_count: PlayCount,
@@ -67,7 +66,7 @@ impl PlayerStat {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct PlayerStatDiff {
     before_date: UpdatedAt,
     after_date: UpdatedAt,
@@ -122,7 +121,7 @@ impl PlayerStatDiff {
 }
 
 /// PlayTime(seconds)
-#[derive(Debug, Clone, Serialize, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct PlayTime(pub i32);
 
 impl PlayTime {
@@ -138,7 +137,7 @@ impl std::ops::Sub<PlayTime> for PlayTime {
     }
 }
 
-#[derive(Debug, Clone, Serialize, Default)]
+#[derive(Debug, Clone, Default)]
 pub struct TotalJudge(Judge);
 
 impl TotalJudge {
@@ -158,7 +157,6 @@ impl std::ops::Sub<TotalJudge> for TotalJudge {
     }
 }
 
-#[derive(Serialize)]
 pub struct VisibleAccount {
     pub id: UserId,
     pub name: UserName,

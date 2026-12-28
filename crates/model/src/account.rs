@@ -68,7 +68,7 @@ impl Account {
     }
 }
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug)]
 pub struct RegisteredDate(NaiveDateTime);
 
 impl RegisteredDate {
@@ -94,7 +94,7 @@ impl UserId {
     }
 }
 
-#[derive(Clone, Debug, Serialize, Display)]
+#[derive(Clone, Debug, Display)]
 pub struct GoogleId(String);
 
 impl GoogleId {
@@ -103,7 +103,7 @@ impl GoogleId {
     }
 }
 
-#[derive(Clone, Debug, Serialize, Display)]
+#[derive(Clone, Debug, Display)]
 pub struct GmailAddress(String);
 
 impl GmailAddress {
@@ -112,7 +112,7 @@ impl GmailAddress {
     }
 }
 
-#[derive(Clone, Debug, Serialize, Display)]
+#[derive(Clone, Debug, Display)]
 pub struct UserName(String);
 
 impl UserName {
@@ -121,7 +121,7 @@ impl UserName {
     }
 }
 
-#[derive(Clone, Debug, Serialize, Display)]
+#[derive(Clone, Debug, Display)]
 pub struct Visibility(bool);
 
 impl Visibility {

@@ -33,12 +33,12 @@ impl Songs {
     }
 }
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug)]
 pub struct SongFormat {
-    title: String,
-    notes: i32,
-    sha256: HashSha256,
-    md5: HashMd5,
+    pub title: String,
+    pub notes: i32,
+    pub sha256: HashSha256,
+    pub md5: HashMd5,
 }
 
 impl Default for SongFormat {

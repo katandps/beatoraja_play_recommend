@@ -1,9 +1,9 @@
 use crate::{PlayerStat, PlayerStatDiff};
 use crate::{UserId, UserName};
 use chrono::{DateTime, Utc};
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug)]
 pub struct ScoreUpload {
     pub upload_id: UploadId,
     pub upload_at: UploadAt,
@@ -40,7 +40,7 @@ impl ScoreUpload {
     }
 }
 
-#[derive(Clone, Debug, Default, PartialEq, Deserialize, Serialize)]
+#[derive(Clone, Debug, Default, PartialEq, Deserialize)]
 pub struct UploadId(pub i32);
 
 impl UploadId {
@@ -53,7 +53,7 @@ impl UploadId {
     }
 }
 
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug)]
 pub struct UploadAt(pub DateTime<Utc>);
 
 impl UploadAt {

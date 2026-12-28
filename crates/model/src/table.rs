@@ -208,12 +208,11 @@ use parse_display::Display;
 /// name: 難易度表名
 /// levels: HashMap<レベル名, 曲のHashMd5>
 
-#[derive(Serialize)]
 pub struct TableFormat {
-    name: String,
-    id: i64,
-    level_list: Vec<String>,
-    levels: HashMap<String, Vec<String>>,
+    pub name: String,
+    pub id: i64,
+    pub level_list: Vec<String>,
+    pub levels: HashMap<String, Vec<String>>,
 }
 
 impl From<&Table> for TableFormat {
@@ -238,8 +237,7 @@ impl From<&Table> for TableFormat {
     }
 }
 
-#[derive(Serialize)]
-pub struct TablesFormat(Vec<TableFormat>);
+pub struct TablesFormat(pub Vec<TableFormat>);
 
 impl TablesFormat {
     pub fn format(t: &Tables) -> TablesFormat {
@@ -253,12 +251,11 @@ impl TablesFormat {
     }
 }
 
-#[derive(Serialize)]
 pub struct CustomTableHeader {
-    name: String,
-    data_url: String,
-    symbol: String,
-    level_order: Vec<String>,
+    pub name: String,
+    pub data_url: String,
+    pub symbol: String,
+    pub level_order: Vec<String>,
 }
 
 impl CustomTableHeader {

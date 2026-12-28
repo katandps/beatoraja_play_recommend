@@ -3,12 +3,12 @@ use std::sync::Arc;
 use anyhow::Result;
 use futures::lock::Mutex;
 use model::RankingQuery;
-use model::SongFormat;
 use repository::GetTables;
 use repository::PublishedUsers;
 use repository::ScoresBySha256;
 use repository::SongDataForTables;
 use schema::ranking::RankingResponse;
+use schema::song::SongListItem;
 
 use crate::Response;
 
@@ -17,7 +17,7 @@ pub async fn list<C: SongDataForTables, T: GetTables>(
     tables: T,
     saved_tag: Arc<Mutex<SongsTag>>,
     tag: Option<String>,
-) -> Result<Response<Vec<SongFormat>>> {
+) -> Result<Response<Vec<SongListItem>>> {
     let tables = tables.get().await;
     let saved_tag: futures::lock::MutexGuard<'_, SongsTag> = saved_tag.lock().await;
 
@@ -32,7 +32,11 @@ pub async fn list<C: SongDataForTables, T: GetTables>(
         log::info!("songs_handler ETag unmatched: {:?}", tag);
         Ok(Response::Ok {
             tag: Some(saved_tag.tag.clone()),
-            body: songs.get_list(tables.tables.get_charts()),
+            body: songs
+                .get_list(tables.tables.get_charts())
+                .into_iter()
+                .map(SongListItem::from)
+                .collect(),
         })
     }
 }

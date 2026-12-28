@@ -39,6 +39,10 @@ impl Chart {
     pub fn title(&self) -> Title {
         Title::new(self.title.clone())
     }
+
+    pub fn title_text(&self) -> &str {
+        &self.title
+    }
     pub fn artist(&self) -> Artist {
         Artist::new(self.artist.clone().unwrap_or_default())
     }
@@ -47,5 +51,25 @@ impl Chart {
     }
     pub fn md5(&self) -> &HashMd5 {
         &self.md5
+    }
+
+    pub fn url(&self) -> Option<&str> {
+        self.url.as_deref()
+    }
+
+    pub fn url_diff(&self) -> Option<&str> {
+        self.url_diff.as_deref()
+    }
+
+    pub fn comment(&self) -> Option<&str> {
+        self.comment.as_deref()
+    }
+
+    pub fn artist_option(&self) -> Option<&str> {
+        self.artist.as_deref()
+    }
+
+    pub fn level_label(&self) -> &str {
+        &self.level
     }
 }

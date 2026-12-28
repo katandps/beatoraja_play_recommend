@@ -1,7 +1,7 @@
 use parse_display::Display;
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 
-#[derive(Clone, Debug, Deserialize, Serialize, Default, Display)]
+#[derive(Clone, Debug, Deserialize, Default, Display)]
 pub struct ClearCount(pub i32);
 
 impl ClearCount {

@@ -30,3 +30,22 @@ impl Default for SongResponse {
         Self::from_song(&Song::default())
     }
 }
+
+#[derive(Serialize, JsonSchema)]
+pub struct SongListItem {
+    title: String,
+    notes: i32,
+    sha256: String,
+    md5: String,
+}
+
+impl From<model::SongFormat> for SongListItem {
+    fn from(song: model::SongFormat) -> Self {
+        Self {
+            title: song.title,
+            notes: song.notes,
+            sha256: song.sha256.to_string(),
+            md5: song.md5.to_string(),
+        }
+    }
+}

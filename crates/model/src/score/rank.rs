@@ -1,7 +1,7 @@
 use crate::*;
 use std::fmt;
 
-#[derive(Deserialize, Serialize, Clone, Copy, Debug, Hash, Eq, PartialEq, Default)]
+#[derive(Deserialize, Clone, Copy, Debug, Hash, Eq, PartialEq, Default)]
 pub enum ClearRank {
     #[default]
     F,

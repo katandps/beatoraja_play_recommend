@@ -2,7 +2,7 @@ use crate::score::score::ParamSnap;
 use crate::*;
 use std::collections::BTreeSet;
 
-#[derive(Deserialize, Serialize, Debug, Clone, Default)]
+#[derive(Deserialize, Debug, Clone, Default)]
 pub struct SnapShots(pub BTreeSet<SnapShot>);
 
 impl SnapShots {

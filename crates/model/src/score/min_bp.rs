@@ -2,7 +2,7 @@ use crate::*;
 use parse_display::Display;
 use std::cmp::Ordering;
 
-#[derive(Clone, Copy, Debug, Serialize, Deserialize, Eq, PartialEq, Display)]
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Display)]
 pub struct MinBP(pub i32);
 
 impl Default for MinBP {

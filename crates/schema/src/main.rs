@@ -9,6 +9,24 @@ fn main() {
         ("ranking", schema_for!(schema::ranking::RankingResponse)),
         ("song", schema_for!(song::SongResponse)),
         ("score_upload_info", schema_for!(score::ScoreUploadInfo)),
+        ("users", schema_for!(Vec<account::VisibleAccountResponse>)),
+        ("songs", schema_for!(Vec<song::SongListItem>)),
+        ("detail", schema_for!(score::DetailResponse)),
+        ("score", schema_for!(score::ScoreResponse)),
+        ("stats", schema_for!(schema::status::PlayerStatsResponse)),
+        (
+            "uploads",
+            schema_for!(Vec<schema::status::ScoreUploadResponse>),
+        ),
+        ("tables", schema_for!(Vec<schema::table::TableResponse>)),
+        (
+            "custom_table_header",
+            schema_for!(schema::table::CustomTableHeaderResponse),
+        ),
+        (
+            "custom_table_body",
+            schema_for!(Vec<schema::table::ChartResponse>),
+        ),
     ];
 
     for (name, schema) in schemas {

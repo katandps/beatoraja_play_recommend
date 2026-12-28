@@ -1,12 +1,13 @@
 use anyhow::Result;
-use model::{
-    DetailQuery, DetailResponse, DetailScore, Score, ScoreId, SongLogQuery, SongMyLogQuery,
-};
+use model::{DetailQuery, DetailScore, ScoreId, SongLogQuery, SongMyLogQuery};
 use repository::{
     AccountByUserId, AllSongData, GetTables, ResetScore, ScoreByAccountAndSha256,
     ScoreUploadInfoSource, ScoresByAccount, ScoresByUpload, SongDataForTables,
 };
-use schema::{score::ScoreUploadInfo, song::SongResponse};
+use schema::{
+    score::{DetailResponse, ScoreResponse, ScoreUploadInfo},
+    song::SongResponse,
+};
 use session::Claims;
 use std::collections::HashSet;
 
@@ -33,14 +34,15 @@ pub async fn list<C: ScoresByAccount + SongDataForTables + AccountByUserId, T: G
     let scores = log_duration!(GetScores, repos.score(&account).await.unwrap());
     Ok(Response::Ok {
         tag: None,
-        body: DetailResponse::new(&tables.tables, &songs, scores, &query.period, &account),
+        body: model::DetailResponse::new(&tables.tables, &songs, scores, &query.period, &account)
+            .into(),
     })
 }
 
 pub async fn log<C: ScoreByAccountAndSha256 + AccountByUserId>(
     mut repos: C,
     query: SongLogQuery,
-) -> Result<Response<Score>> {
+) -> Result<Response<ScoreResponse>> {
     let account = repos.user(query.user_id).await?;
     let score_id = ScoreId::new(query.sha256, query.play_mode);
     log::info!("account: {:?}, score_id: {:?}", account, score_id);
@@ -48,7 +50,7 @@ pub async fn log<C: ScoreByAccountAndSha256 + AccountByUserId>(
     log::debug!("log: {:?}", score_with_log);
     Ok(Response::Ok {
         tag: None,
-        body: score_with_log,
+        body: score_with_log.into(),
     })
 }
 
@@ -56,7 +58,7 @@ pub async fn my_log<C: ScoreByAccountAndSha256 + AccountByUserId>(
     mut repos: C,
     claims: Claims,
     query: SongMyLogQuery,
-) -> Result<Response<Score>> {
+) -> Result<Response<ScoreResponse>> {
     let account = repos.user(claims.user_id).await?;
     let score_id = ScoreId::new(query.sha256, query.play_mode);
     log::info!("account: {:?}, score_id: {:?}", account, score_id);
@@ -64,7 +66,7 @@ pub async fn my_log<C: ScoreByAccountAndSha256 + AccountByUserId>(
     log::debug!("log: {:?}", score_with_log);
     Ok(Response::Ok {
         tag: None,
-        body: score_with_log,
+        body: score_with_log.into(),
     })
 }
 
@@ -132,7 +134,9 @@ fn unregistered_songs(
 #[cfg(test)]
 mod tests {
     use super::*;
-    use model::{Artist, HashSha256, IncludeFeatures, PlayMode, ScoreId, Scores, SongsBuilder};
+    use model::{
+        Artist, HashSha256, IncludeFeatures, PlayMode, Score, ScoreId, Scores, SongsBuilder,
+    };
     use std::str::FromStr;
 
     #[test]

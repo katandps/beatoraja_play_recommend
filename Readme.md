@@ -2,6 +2,11 @@
 
 Beatoraja のプレイデータを解析してフォーマットする
 
+## レスポンススキーマ
+
+`cargo run -p schema --bin generate_schema` で API のレスポンス型の JSON Schema を
+`target/schemas` に出力できます。
+
 ## 開発準備
 
 libmysqlclient が必要

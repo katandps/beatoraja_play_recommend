@@ -1,9 +1,9 @@
 use chrono::{DateTime, TimeZone, Utc};
-use serde::{Deserialize, Serialize};
+use serde::Deserialize;
 
 use crate::UpdatedAt;
 
-#[derive(Deserialize, Serialize, Debug, Clone, PartialEq)]
+#[derive(Deserialize, Debug, Clone, PartialEq)]
 pub struct SnapPeriod {
     #[serde(default = "since_default")]
     pub since: DateTime<Utc>,

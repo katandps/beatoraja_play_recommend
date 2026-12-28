@@ -16,7 +16,7 @@ impl HashMd5 {
     }
 }
 
-#[derive(PartialEq, Eq, Hash, Clone, Debug, Deserialize, Serialize, Default, Display)]
+#[derive(PartialEq, Eq, Hash, Clone, Debug, Deserialize, Default, Display)]
 pub struct HashSha256(String);
 
 impl str::FromStr for HashSha256 {

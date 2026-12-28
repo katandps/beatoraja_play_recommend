@@ -2,7 +2,7 @@ use crate::*;
 use num_derive::FromPrimitive;
 use num_traits::FromPrimitive;
 
-#[derive(PartialEq, Eq, Hash, Clone, Debug, Default, Serialize, Deserialize)]
+#[derive(PartialEq, Eq, Hash, Clone, Debug, Default, Deserialize)]
 pub struct ScoreId(HashSha256, PlayMode);
 
 impl ScoreId {
@@ -19,7 +19,7 @@ impl ScoreId {
     }
 }
 
-#[derive(Eq, PartialEq, Hash, Clone, Debug, Serialize, Deserialize, Default)]
+#[derive(Eq, PartialEq, Hash, Clone, Debug, Deserialize, Default)]
 pub struct PlayMode(LnMode);
 
 impl PlayMode {
@@ -36,9 +36,7 @@ impl From<i32> for PlayMode {
     }
 }
 
-#[derive(
-    Eq, PartialEq, Hash, Copy, Clone, Debug, Default, Serialize, Deserialize, FromPrimitive,
-)]
+#[derive(Eq, PartialEq, Hash, Copy, Clone, Debug, Default, Deserialize, FromPrimitive)]
 pub enum LnMode {
     #[default]
     Long = 0,
